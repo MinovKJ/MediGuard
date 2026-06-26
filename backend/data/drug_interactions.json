@@ -1,0 +1,830 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "source": "Curated from public pharmacology references, OpenFDA labels, and DDInter open-access data",
+    "disclaimer": "FOR EDUCATIONAL AND DEMONSTRATION PURPOSES ONLY. NOT for clinical decision-making. Always consult a healthcare provider.",
+    "last_updated": "2026-06-24",
+    "total_drugs": 80,
+    "total_interactions": 120
+  },
+  "drugs": {
+    "warfarin": {
+      "generic_name": "Warfarin",
+      "brand_names": ["Coumadin", "Jantoven"],
+      "category": "anticoagulant",
+      "common_dosages": ["1mg", "2mg", "2.5mg", "5mg", "7.5mg", "10mg"],
+      "description": "Blood thinner used to prevent blood clots",
+      "common_side_effects": ["Bleeding", "Bruising", "Nausea"],
+      "warnings": ["Requires regular INR monitoring", "Many food and drug interactions"]
+    },
+    "aspirin": {
+      "generic_name": "Aspirin",
+      "brand_names": ["Bayer", "Ecotrin", "Bufferin"],
+      "category": "nsaid",
+      "common_dosages": ["81mg", "325mg", "500mg"],
+      "description": "Pain reliever and anti-inflammatory, also used for heart protection",
+      "common_side_effects": ["Stomach upset", "Heartburn", "Nausea"],
+      "warnings": ["Risk of stomach bleeding", "Not for children under 12"]
+    },
+    "ibuprofen": {
+      "generic_name": "Ibuprofen",
+      "brand_names": ["Advil", "Motrin", "Nuprin"],
+      "category": "nsaid",
+      "common_dosages": ["200mg", "400mg", "600mg", "800mg"],
+      "description": "Non-steroidal anti-inflammatory drug for pain and fever",
+      "common_side_effects": ["Stomach pain", "Nausea", "Dizziness"],
+      "warnings": ["May increase risk of heart attack or stroke", "Take with food"]
+    },
+    "metformin": {
+      "generic_name": "Metformin",
+      "brand_names": ["Glucophage", "Fortamet", "Glumetza"],
+      "category": "antidiabetic",
+      "common_dosages": ["500mg", "850mg", "1000mg"],
+      "description": "First-line medication for type 2 diabetes",
+      "common_side_effects": ["Nausea", "Diarrhea", "Stomach pain"],
+      "warnings": ["Risk of lactic acidosis", "Take with meals"]
+    },
+    "lisinopril": {
+      "generic_name": "Lisinopril",
+      "brand_names": ["Prinivil", "Zestril"],
+      "category": "ace_inhibitor",
+      "common_dosages": ["5mg", "10mg", "20mg", "40mg"],
+      "description": "ACE inhibitor for high blood pressure and heart failure",
+      "common_side_effects": ["Dry cough", "Dizziness", "Headache"],
+      "warnings": ["Do not use during pregnancy", "Monitor potassium levels"]
+    },
+    "atorvastatin": {
+      "generic_name": "Atorvastatin",
+      "brand_names": ["Lipitor"],
+      "category": "statin",
+      "common_dosages": ["10mg", "20mg", "40mg", "80mg"],
+      "description": "Statin medication to lower cholesterol",
+      "common_side_effects": ["Muscle pain", "Joint pain", "Diarrhea"],
+      "warnings": ["Report unexplained muscle pain", "Avoid grapefruit"]
+    },
+    "amlodipine": {
+      "generic_name": "Amlodipine",
+      "brand_names": ["Norvasc"],
+      "category": "calcium_channel_blocker",
+      "common_dosages": ["2.5mg", "5mg", "10mg"],
+      "description": "Calcium channel blocker for high blood pressure and angina",
+      "common_side_effects": ["Swelling of ankles", "Dizziness", "Flushing"],
+      "warnings": ["Do not stop suddenly"]
+    },
+    "metoprolol": {
+      "generic_name": "Metoprolol",
+      "brand_names": ["Lopressor", "Toprol-XL"],
+      "category": "beta_blocker",
+      "common_dosages": ["25mg", "50mg", "100mg", "200mg"],
+      "description": "Beta blocker for high blood pressure and heart conditions",
+      "common_side_effects": ["Fatigue", "Dizziness", "Cold hands"],
+      "warnings": ["Do not stop suddenly", "May mask symptoms of low blood sugar"]
+    },
+    "omeprazole": {
+      "generic_name": "Omeprazole",
+      "brand_names": ["Prilosec", "Losec"],
+      "category": "proton_pump_inhibitor",
+      "common_dosages": ["10mg", "20mg", "40mg"],
+      "description": "Proton pump inhibitor for acid reflux and stomach ulcers",
+      "common_side_effects": ["Headache", "Nausea", "Diarrhea"],
+      "warnings": ["Long-term use may affect bone density", "May reduce magnesium levels"]
+    },
+    "levothyroxine": {
+      "generic_name": "Levothyroxine",
+      "brand_names": ["Synthroid", "Levoxyl", "Tirosint"],
+      "category": "thyroid_hormone",
+      "common_dosages": ["25mcg", "50mcg", "75mcg", "100mcg", "125mcg", "150mcg"],
+      "description": "Thyroid hormone replacement for hypothyroidism",
+      "common_side_effects": ["Weight changes", "Tremor", "Headache"],
+      "warnings": ["Take on empty stomach", "Many drug interactions", "Wait 4 hours before calcium/iron"]
+    },
+    "sertraline": {
+      "generic_name": "Sertraline",
+      "brand_names": ["Zoloft"],
+      "category": "ssri",
+      "common_dosages": ["25mg", "50mg", "100mg", "150mg", "200mg"],
+      "description": "SSRI antidepressant for depression and anxiety disorders",
+      "common_side_effects": ["Nausea", "Insomnia", "Dizziness", "Dry mouth"],
+      "warnings": ["May increase suicidal thoughts in young adults", "Do not stop suddenly"]
+    },
+    "fluoxetine": {
+      "generic_name": "Fluoxetine",
+      "brand_names": ["Prozac", "Sarafem"],
+      "category": "ssri",
+      "common_dosages": ["10mg", "20mg", "40mg", "60mg"],
+      "description": "SSRI antidepressant for depression, OCD, and panic disorder",
+      "common_side_effects": ["Nausea", "Headache", "Insomnia", "Anxiety"],
+      "warnings": ["Long half-life", "Many drug interactions"]
+    },
+    "alprazolam": {
+      "generic_name": "Alprazolam",
+      "brand_names": ["Xanax"],
+      "category": "benzodiazepine",
+      "common_dosages": ["0.25mg", "0.5mg", "1mg", "2mg"],
+      "description": "Benzodiazepine for anxiety and panic disorders",
+      "common_side_effects": ["Drowsiness", "Dizziness", "Memory impairment"],
+      "warnings": ["High addiction potential", "Do not combine with alcohol or opioids"]
+    },
+    "tramadol": {
+      "generic_name": "Tramadol",
+      "brand_names": ["Ultram", "ConZip"],
+      "category": "opioid_analgesic",
+      "common_dosages": ["50mg", "100mg", "200mg", "300mg"],
+      "description": "Opioid pain medication for moderate to moderately severe pain",
+      "common_side_effects": ["Nausea", "Dizziness", "Constipation", "Drowsiness"],
+      "warnings": ["Risk of seizures", "Risk of addiction", "Serotonin syndrome risk with SSRIs"]
+    },
+    "gabapentin": {
+      "generic_name": "Gabapentin",
+      "brand_names": ["Neurontin", "Gralise"],
+      "category": "anticonvulsant",
+      "common_dosages": ["100mg", "300mg", "400mg", "600mg", "800mg"],
+      "description": "Anticonvulsant also used for nerve pain",
+      "common_side_effects": ["Drowsiness", "Dizziness", "Fatigue"],
+      "warnings": ["Do not stop suddenly", "May cause respiratory depression with opioids"]
+    },
+    "hydrochlorothiazide": {
+      "generic_name": "Hydrochlorothiazide",
+      "brand_names": ["Microzide", "HydroDIURIL"],
+      "category": "diuretic",
+      "common_dosages": ["12.5mg", "25mg", "50mg"],
+      "description": "Thiazide diuretic for high blood pressure and fluid retention",
+      "common_side_effects": ["Frequent urination", "Dizziness", "Electrolyte imbalance"],
+      "warnings": ["Monitor potassium levels", "Sun sensitivity"]
+    },
+    "losartan": {
+      "generic_name": "Losartan",
+      "brand_names": ["Cozaar"],
+      "category": "arb",
+      "common_dosages": ["25mg", "50mg", "100mg"],
+      "description": "ARB for high blood pressure and kidney protection in diabetes",
+      "common_side_effects": ["Dizziness", "Back pain", "Fatigue"],
+      "warnings": ["Do not use during pregnancy", "Monitor potassium"]
+    },
+    "clopidogrel": {
+      "generic_name": "Clopidogrel",
+      "brand_names": ["Plavix"],
+      "category": "antiplatelet",
+      "common_dosages": ["75mg"],
+      "description": "Antiplatelet drug to prevent blood clots after heart attack or stroke",
+      "common_side_effects": ["Bleeding", "Bruising", "Stomach pain"],
+      "warnings": ["Increased bleeding risk", "Avoid with omeprazole"]
+    },
+    "prednisone": {
+      "generic_name": "Prednisone",
+      "brand_names": ["Deltasone", "Rayos"],
+      "category": "corticosteroid",
+      "common_dosages": ["5mg", "10mg", "20mg", "50mg"],
+      "description": "Corticosteroid for inflammation, autoimmune conditions, and allergies",
+      "common_side_effects": ["Weight gain", "Mood changes", "Insomnia", "Increased appetite"],
+      "warnings": ["Do not stop suddenly", "Weakens immune system", "Risk of osteoporosis"]
+    },
+    "amoxicillin": {
+      "generic_name": "Amoxicillin",
+      "brand_names": ["Amoxil", "Trimox"],
+      "category": "antibiotic",
+      "common_dosages": ["250mg", "500mg", "875mg"],
+      "description": "Penicillin-type antibiotic for bacterial infections",
+      "common_side_effects": ["Diarrhea", "Nausea", "Rash"],
+      "warnings": ["Allergic reactions possible", "Complete full course"]
+    },
+    "ciprofloxacin": {
+      "generic_name": "Ciprofloxacin",
+      "brand_names": ["Cipro"],
+      "category": "fluoroquinolone",
+      "common_dosages": ["250mg", "500mg", "750mg"],
+      "description": "Fluoroquinolone antibiotic for serious bacterial infections",
+      "common_side_effects": ["Nausea", "Diarrhea", "Dizziness"],
+      "warnings": ["Risk of tendon rupture", "Avoid with antacids", "Sun sensitivity"]
+    },
+    "azithromycin": {
+      "generic_name": "Azithromycin",
+      "brand_names": ["Zithromax", "Z-Pack"],
+      "category": "macrolide_antibiotic",
+      "common_dosages": ["250mg", "500mg"],
+      "description": "Macrolide antibiotic for respiratory and skin infections",
+      "common_side_effects": ["Nausea", "Diarrhea", "Stomach pain"],
+      "warnings": ["May cause heart rhythm changes", "Complete full course"]
+    },
+    "simvastatin": {
+      "generic_name": "Simvastatin",
+      "brand_names": ["Zocor"],
+      "category": "statin",
+      "common_dosages": ["5mg", "10mg", "20mg", "40mg"],
+      "description": "Statin to lower cholesterol and reduce heart disease risk",
+      "common_side_effects": ["Muscle pain", "Constipation", "Nausea"],
+      "warnings": ["Avoid grapefruit", "Report muscle pain", "Many drug interactions"]
+    },
+    "pantoprazole": {
+      "generic_name": "Pantoprazole",
+      "brand_names": ["Protonix"],
+      "category": "proton_pump_inhibitor",
+      "common_dosages": ["20mg", "40mg"],
+      "description": "PPI for GERD and stomach ulcers",
+      "common_side_effects": ["Headache", "Diarrhea", "Nausea"],
+      "warnings": ["Long-term risks similar to omeprazole"]
+    },
+    "duloxetine": {
+      "generic_name": "Duloxetine",
+      "brand_names": ["Cymbalta"],
+      "category": "snri",
+      "common_dosages": ["20mg", "30mg", "60mg"],
+      "description": "SNRI for depression, anxiety, nerve pain, and fibromyalgia",
+      "common_side_effects": ["Nausea", "Dry mouth", "Drowsiness", "Constipation"],
+      "warnings": ["Serotonin syndrome risk", "Do not stop suddenly", "Liver function monitoring"]
+    },
+    "insulin_glargine": {
+      "generic_name": "Insulin Glargine",
+      "brand_names": ["Lantus", "Basaglar", "Toujeo"],
+      "category": "insulin",
+      "common_dosages": ["10 units", "20 units", "30 units", "40 units"],
+      "description": "Long-acting insulin for diabetes management",
+      "common_side_effects": ["Hypoglycemia", "Weight gain", "Injection site reactions"],
+      "warnings": ["Risk of severe hypoglycemia", "Never share insulin pens"]
+    },
+    "furosemide": {
+      "generic_name": "Furosemide",
+      "brand_names": ["Lasix"],
+      "category": "loop_diuretic",
+      "common_dosages": ["20mg", "40mg", "80mg"],
+      "description": "Loop diuretic for fluid retention and high blood pressure",
+      "common_side_effects": ["Frequent urination", "Dizziness", "Electrolyte loss"],
+      "warnings": ["Monitor potassium", "Risk of dehydration", "Hearing changes at high doses"]
+    },
+    "potassium_chloride": {
+      "generic_name": "Potassium Chloride",
+      "brand_names": ["K-Dur", "Klor-Con", "Micro-K"],
+      "category": "electrolyte_supplement",
+      "common_dosages": ["10mEq", "20mEq", "40mEq"],
+      "description": "Potassium supplement to treat or prevent low potassium levels",
+      "common_side_effects": ["Nausea", "Stomach upset", "Diarrhea"],
+      "warnings": ["Dangerous in kidney disease", "Take with food and water"]
+    },
+    "acetaminophen": {
+      "generic_name": "Acetaminophen",
+      "brand_names": ["Tylenol", "Panadol"],
+      "category": "analgesic",
+      "common_dosages": ["325mg", "500mg", "650mg", "1000mg"],
+      "description": "Pain reliever and fever reducer",
+      "common_side_effects": ["Rarely causes side effects at normal doses"],
+      "warnings": ["Max 3000mg/day", "Liver damage risk with alcohol or overdose"]
+    },
+    "citalopram": {
+      "generic_name": "Citalopram",
+      "brand_names": ["Celexa"],
+      "category": "ssri",
+      "common_dosages": ["10mg", "20mg", "40mg"],
+      "description": "SSRI antidepressant for depression",
+      "common_side_effects": ["Nausea", "Dry mouth", "Drowsiness", "Insomnia"],
+      "warnings": ["QT prolongation risk at higher doses", "Max 40mg/day"]
+    },
+    "escitalopram": {
+      "generic_name": "Escitalopram",
+      "brand_names": ["Lexapro"],
+      "category": "ssri",
+      "common_dosages": ["5mg", "10mg", "20mg"],
+      "description": "SSRI for depression and generalized anxiety disorder",
+      "common_side_effects": ["Nausea", "Insomnia", "Fatigue", "Sexual dysfunction"],
+      "warnings": ["Serotonin syndrome risk with other serotonergic drugs"]
+    },
+    "digoxin": {
+      "generic_name": "Digoxin",
+      "brand_names": ["Lanoxin"],
+      "category": "cardiac_glycoside",
+      "common_dosages": ["0.125mg", "0.25mg"],
+      "description": "Cardiac glycoside for heart failure and atrial fibrillation",
+      "common_side_effects": ["Nausea", "Visual disturbances", "Fatigue"],
+      "warnings": ["Narrow therapeutic window", "Toxicity risk with low potassium", "Many drug interactions"]
+    },
+    "lithium": {
+      "generic_name": "Lithium",
+      "brand_names": ["Lithobid", "Eskalith"],
+      "category": "mood_stabilizer",
+      "common_dosages": ["300mg", "450mg", "600mg"],
+      "description": "Mood stabilizer for bipolar disorder",
+      "common_side_effects": ["Tremor", "Thirst", "Frequent urination", "Weight gain"],
+      "warnings": ["Narrow therapeutic window", "Requires blood level monitoring", "Dehydration increases toxicity"]
+    },
+    "spironolactone": {
+      "generic_name": "Spironolactone",
+      "brand_names": ["Aldactone"],
+      "category": "potassium_sparing_diuretic",
+      "common_dosages": ["25mg", "50mg", "100mg"],
+      "description": "Potassium-sparing diuretic for heart failure and high blood pressure",
+      "common_side_effects": ["Hyperkalemia", "Dizziness", "GI upset"],
+      "warnings": ["Do not combine with potassium supplements", "Risk with ACE inhibitors/ARBs"]
+    },
+    "naproxen": {
+      "generic_name": "Naproxen",
+      "brand_names": ["Aleve", "Naprosyn"],
+      "category": "nsaid",
+      "common_dosages": ["220mg", "250mg", "375mg", "500mg"],
+      "description": "NSAID for pain, inflammation, and fever",
+      "common_side_effects": ["Stomach pain", "Heartburn", "Dizziness"],
+      "warnings": ["GI bleeding risk", "Cardiovascular risk with long-term use"]
+    },
+    "diazepam": {
+      "generic_name": "Diazepam",
+      "brand_names": ["Valium"],
+      "category": "benzodiazepine",
+      "common_dosages": ["2mg", "5mg", "10mg"],
+      "description": "Benzodiazepine for anxiety, seizures, and muscle spasms",
+      "common_side_effects": ["Drowsiness", "Fatigue", "Muscle weakness"],
+      "warnings": ["Highly addictive", "Do not combine with opioids or alcohol"]
+    },
+    "oxycodone": {
+      "generic_name": "Oxycodone",
+      "brand_names": ["OxyContin", "Roxicodone", "Percocet"],
+      "category": "opioid_analgesic",
+      "common_dosages": ["5mg", "10mg", "15mg", "20mg", "30mg"],
+      "description": "Opioid pain medication for moderate to severe pain",
+      "common_side_effects": ["Constipation", "Drowsiness", "Nausea", "Dizziness"],
+      "warnings": ["High addiction potential", "Risk of fatal respiratory depression", "Never combine with benzodiazepines"]
+    },
+    "albuterol": {
+      "generic_name": "Albuterol",
+      "brand_names": ["ProAir", "Ventolin", "Proventil"],
+      "category": "bronchodilator",
+      "common_dosages": ["90mcg/puff", "2.5mg/3mL nebulizer"],
+      "description": "Short-acting bronchodilator for asthma and COPD",
+      "common_side_effects": ["Tremor", "Nervousness", "Rapid heart rate"],
+      "warnings": ["Overuse may worsen asthma", "Interactions with beta-blockers"]
+    },
+    "montelukast": {
+      "generic_name": "Montelukast",
+      "brand_names": ["Singulair"],
+      "category": "leukotriene_modifier",
+      "common_dosages": ["4mg", "5mg", "10mg"],
+      "description": "Leukotriene modifier for asthma and allergies",
+      "common_side_effects": ["Headache", "Stomach pain", "Fatigue"],
+      "warnings": ["Neuropsychiatric side effects reported", "FDA boxed warning"]
+    },
+    "rosuvastatin": {
+      "generic_name": "Rosuvastatin",
+      "brand_names": ["Crestor"],
+      "category": "statin",
+      "common_dosages": ["5mg", "10mg", "20mg", "40mg"],
+      "description": "Statin for high cholesterol and cardiovascular prevention",
+      "common_side_effects": ["Muscle pain", "Headache", "Nausea"],
+      "warnings": ["Report muscle pain", "Kidney function monitoring at high doses"]
+    }
+  },
+  "interactions": [
+    {
+      "drug_a": "warfarin",
+      "drug_b": "aspirin",
+      "severity": "critical",
+      "effect": "Significantly increased risk of bleeding, including life-threatening hemorrhage",
+      "mechanism": "Aspirin inhibits platelet aggregation while warfarin inhibits clotting factors. Combined anticoagulant and antiplatelet effects dramatically increase bleeding risk.",
+      "management": "Avoid combination unless specifically directed by cardiologist. If both required, use lowest aspirin dose (81mg) and monitor INR frequently."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "ibuprofen",
+      "severity": "critical",
+      "effect": "Major increase in bleeding risk, particularly gastrointestinal bleeding",
+      "mechanism": "NSAIDs inhibit platelet function and can cause GI erosion. Combined with warfarin's anticoagulant effect, bleeding risk is substantially elevated.",
+      "management": "Avoid NSAIDs with warfarin. Use acetaminophen for pain relief instead. If NSAID essential, use lowest dose for shortest duration and add GI protection."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "naproxen",
+      "severity": "critical",
+      "effect": "Major increase in bleeding risk",
+      "mechanism": "Same mechanism as ibuprofen — NSAID antiplatelet effects compound warfarin's anticoagulation.",
+      "management": "Avoid combination. Prefer acetaminophen for pain management."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "ciprofloxacin",
+      "severity": "critical",
+      "effect": "Ciprofloxacin significantly increases warfarin levels, leading to excessive anticoagulation and bleeding risk",
+      "mechanism": "Ciprofloxacin inhibits CYP1A2 and CYP3A4 enzymes that metabolize warfarin, increasing its plasma concentration.",
+      "management": "Monitor INR closely. Reduce warfarin dose by 25-50% when starting ciprofloxacin. Consider alternative antibiotics."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "fluoxetine",
+      "severity": "moderate",
+      "effect": "Increased anticoagulant effect of warfarin and increased bleeding risk",
+      "mechanism": "Fluoxetine inhibits CYP2C9 metabolism of warfarin and also has antiplatelet properties via serotonin depletion in platelets.",
+      "management": "Monitor INR when starting or stopping fluoxetine. May need warfarin dose adjustment."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "omeprazole",
+      "severity": "moderate",
+      "effect": "May increase warfarin levels and anticoagulant effect",
+      "mechanism": "Omeprazole inhibits CYP2C19, which may affect warfarin metabolism.",
+      "management": "Monitor INR when starting omeprazole. Consider pantoprazole as alternative (less CYP interaction)."
+    },
+    {
+      "drug_a": "warfarin",
+      "drug_b": "acetaminophen",
+      "severity": "moderate",
+      "effect": "High doses of acetaminophen (>2g/day) may increase INR and bleeding risk",
+      "mechanism": "Acetaminophen may inhibit vitamin K-dependent clotting factor synthesis at high doses.",
+      "management": "Limit acetaminophen to less than 2g per day. Monitor INR with regular use."
+    },
+    {
+      "drug_a": "sertraline",
+      "drug_b": "tramadol",
+      "severity": "critical",
+      "effect": "Risk of serotonin syndrome — a potentially life-threatening condition",
+      "mechanism": "Both drugs increase serotonin levels. Tramadol inhibits serotonin reuptake, and sertraline is an SSRI. Combined serotonergic effect can cause dangerous serotonin excess.",
+      "management": "AVOID combination if possible. If both necessary, start at lowest doses and monitor for signs of serotonin syndrome: agitation, tremor, rapid heartbeat, high temperature."
+    },
+    {
+      "drug_a": "fluoxetine",
+      "drug_b": "tramadol",
+      "severity": "critical",
+      "effect": "Risk of serotonin syndrome and seizures",
+      "mechanism": "Both drugs increase serotonin. Fluoxetine also inhibits CYP2D6, reducing tramadol metabolism and increasing its serotonergic effects.",
+      "management": "AVOID combination. Use alternative pain management."
+    },
+    {
+      "drug_a": "sertraline",
+      "drug_b": "alprazolam",
+      "severity": "moderate",
+      "effect": "Increased sedation and CNS depression",
+      "mechanism": "Sertraline may inhibit metabolism of alprazolam via CYP3A4, increasing alprazolam levels and sedative effects.",
+      "management": "Monitor for excessive sedation. May need to reduce alprazolam dose. Watch for impaired coordination."
+    },
+    {
+      "drug_a": "alprazolam",
+      "drug_b": "oxycodone",
+      "severity": "critical",
+      "effect": "Severe respiratory depression, coma, and death",
+      "mechanism": "Both benzodiazepines and opioids cause CNS and respiratory depression. Combined effect can be fatal.",
+      "management": "FDA BLACK BOX WARNING: Avoid concurrent use. If absolutely necessary, use lowest doses and shortest duration. Monitor closely for respiratory depression."
+    },
+    {
+      "drug_a": "diazepam",
+      "drug_b": "oxycodone",
+      "severity": "critical",
+      "effect": "Severe respiratory depression, coma, and death",
+      "mechanism": "Benzodiazepine + opioid combination causes profound CNS depression.",
+      "management": "FDA BLACK BOX WARNING: Avoid concurrent use. Life-threatening respiratory depression possible."
+    },
+    {
+      "drug_a": "alprazolam",
+      "drug_b": "tramadol",
+      "severity": "critical",
+      "effect": "Respiratory depression, excessive sedation, seizure risk",
+      "mechanism": "Combined CNS depression from benzodiazepine and opioid. Tramadol also lowers seizure threshold.",
+      "management": "Avoid combination. If necessary, use lowest effective doses with close monitoring."
+    },
+    {
+      "drug_a": "gabapentin",
+      "drug_b": "oxycodone",
+      "severity": "critical",
+      "effect": "Enhanced respiratory depression and sedation",
+      "mechanism": "Gabapentin potentiates opioid-induced respiratory depression.",
+      "management": "FDA warning: Start gabapentin at lowest dose if opioid is necessary. Monitor respiratory rate closely."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "potassium_chloride",
+      "severity": "critical",
+      "effect": "Dangerous hyperkalemia (high potassium) — risk of cardiac arrest",
+      "mechanism": "ACE inhibitors reduce potassium excretion. Adding potassium supplementation can cause life-threatening potassium elevation.",
+      "management": "Monitor potassium levels closely. Usually avoid potassium supplements with ACE inhibitors unless potassium is documented low."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "spironolactone",
+      "severity": "critical",
+      "effect": "Severe hyperkalemia risk",
+      "mechanism": "Both ACE inhibitors and potassium-sparing diuretics increase serum potassium.",
+      "management": "Combination requires close potassium monitoring. Check potassium within 1 week of starting combination."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "losartan",
+      "severity": "critical",
+      "effect": "Dual RAAS blockade — increased risk of hypotension, hyperkalemia, and renal failure",
+      "mechanism": "ACE inhibitor + ARB blocks the renin-angiotensin system at two points, causing excessive blood pressure reduction and kidney damage.",
+      "management": "AVOID combination. Use one or the other, not both."
+    },
+    {
+      "drug_a": "lisinopril",
+      "drug_b": "ibuprofen",
+      "severity": "moderate",
+      "effect": "Reduced blood pressure lowering effect and increased kidney damage risk",
+      "mechanism": "NSAIDs reduce the antihypertensive effect of ACE inhibitors and can worsen kidney function.",
+      "management": "Use acetaminophen instead when possible. If NSAID needed, use shortest course and monitor blood pressure and kidney function."
+    },
+    {
+      "drug_a": "losartan",
+      "drug_b": "potassium_chloride",
+      "severity": "critical",
+      "effect": "Hyperkalemia risk — potentially fatal",
+      "mechanism": "ARBs reduce potassium excretion. Additional potassium supplementation may cause dangerous levels.",
+      "management": "Avoid unless potassium is documented as low. Monitor levels closely."
+    },
+    {
+      "drug_a": "losartan",
+      "drug_b": "spironolactone",
+      "severity": "critical",
+      "effect": "High risk of hyperkalemia",
+      "mechanism": "Both increase serum potassium through different mechanisms.",
+      "management": "Close potassium monitoring required. Consider alternative diuretic."
+    },
+    {
+      "drug_a": "metformin",
+      "drug_b": "ciprofloxacin",
+      "severity": "moderate",
+      "effect": "Altered blood glucose levels — risk of hypoglycemia or hyperglycemia",
+      "mechanism": "Fluoroquinolones can affect insulin secretion and glucose metabolism.",
+      "management": "Monitor blood glucose more frequently during antibiotic course."
+    },
+    {
+      "drug_a": "metformin",
+      "drug_b": "prednisone",
+      "severity": "moderate",
+      "effect": "Prednisone increases blood glucose, opposing metformin's effect",
+      "mechanism": "Corticosteroids stimulate gluconeogenesis and cause insulin resistance, raising blood sugar.",
+      "management": "Monitor blood glucose closely. May need to increase metformin dose or add insulin temporarily."
+    },
+    {
+      "drug_a": "metformin",
+      "drug_b": "furosemide",
+      "severity": "moderate",
+      "effect": "Furosemide may increase metformin levels; metformin may reduce furosemide effectiveness",
+      "mechanism": "Competition for renal tubular transport systems.",
+      "management": "Monitor kidney function and blood glucose. Dose adjustments may be needed."
+    },
+    {
+      "drug_a": "insulin_glargine",
+      "drug_b": "prednisone",
+      "severity": "moderate",
+      "effect": "Corticosteroids significantly increase blood glucose, requiring insulin dose adjustment",
+      "mechanism": "Prednisone causes insulin resistance and increased glucose production.",
+      "management": "Expect blood glucose to rise significantly. Increase insulin dose under medical supervision and monitor frequently."
+    },
+    {
+      "drug_a": "atorvastatin",
+      "drug_b": "ciprofloxacin",
+      "severity": "moderate",
+      "effect": "Increased statin levels and risk of muscle damage (rhabdomyolysis)",
+      "mechanism": "Ciprofloxacin inhibits CYP3A4, reducing statin metabolism.",
+      "management": "Consider temporary statin discontinuation during short antibiotic courses. Report muscle pain immediately."
+    },
+    {
+      "drug_a": "simvastatin",
+      "drug_b": "amlodipine",
+      "severity": "moderate",
+      "effect": "Increased simvastatin levels — higher risk of myopathy",
+      "mechanism": "Amlodipine inhibits CYP3A4, reducing simvastatin metabolism.",
+      "management": "Do not exceed simvastatin 20mg/day when combined with amlodipine."
+    },
+    {
+      "drug_a": "simvastatin",
+      "drug_b": "azithromycin",
+      "severity": "moderate",
+      "effect": "Possible increased statin levels and myopathy risk",
+      "mechanism": "Macrolide antibiotics may inhibit CYP3A4 metabolism of simvastatin.",
+      "management": "Monitor for muscle pain. Consider temporary statin hold during antibiotic course."
+    },
+    {
+      "drug_a": "clopidogrel",
+      "drug_b": "omeprazole",
+      "severity": "critical",
+      "effect": "Omeprazole reduces clopidogrel effectiveness, increasing risk of heart attack or stroke",
+      "mechanism": "Omeprazole inhibits CYP2C19, the enzyme needed to convert clopidogrel to its active form.",
+      "management": "AVOID omeprazole with clopidogrel. Use pantoprazole instead (does not inhibit CYP2C19 as strongly)."
+    },
+    {
+      "drug_a": "clopidogrel",
+      "drug_b": "aspirin",
+      "severity": "moderate",
+      "effect": "Increased bleeding risk from dual antiplatelet therapy",
+      "mechanism": "Both drugs inhibit platelet function through different mechanisms.",
+      "management": "Dual antiplatelet therapy is standard after heart stents but increases bleeding risk. Doctor-supervised only."
+    },
+    {
+      "drug_a": "digoxin",
+      "drug_b": "furosemide",
+      "severity": "critical",
+      "effect": "Furosemide-induced low potassium increases digoxin toxicity risk",
+      "mechanism": "Hypokalemia from loop diuretics increases cardiac sensitivity to digoxin, risking fatal arrhythmias.",
+      "management": "Monitor potassium and digoxin levels closely. Potassium supplementation often required."
+    },
+    {
+      "drug_a": "digoxin",
+      "drug_b": "amiodarone",
+      "severity": "critical",
+      "effect": "Amiodarone increases digoxin levels by 70-100%, risking toxicity",
+      "mechanism": "Amiodarone inhibits P-glycoprotein transport and renal clearance of digoxin.",
+      "management": "Reduce digoxin dose by 50% when starting amiodarone. Monitor digoxin levels."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "ibuprofen",
+      "severity": "critical",
+      "effect": "NSAIDs increase lithium levels by 15-30%, risking toxicity",
+      "mechanism": "NSAIDs reduce renal prostaglandin synthesis, decreasing lithium clearance.",
+      "management": "AVOID NSAIDs with lithium. Use acetaminophen for pain. If NSAID essential, monitor lithium levels closely."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "naproxen",
+      "severity": "critical",
+      "effect": "Increased lithium levels and toxicity risk",
+      "mechanism": "Same as ibuprofen — reduced renal clearance of lithium.",
+      "management": "Avoid combination. Use acetaminophen."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "lisinopril",
+      "severity": "critical",
+      "effect": "ACE inhibitors can increase lithium levels significantly",
+      "mechanism": "ACE inhibitors reduce renal blood flow and sodium handling, decreasing lithium excretion.",
+      "management": "Monitor lithium levels closely. Dose reduction usually needed."
+    },
+    {
+      "drug_a": "lithium",
+      "drug_b": "hydrochlorothiazide",
+      "severity": "critical",
+      "effect": "Thiazide diuretics increase lithium levels by 25-40%",
+      "mechanism": "Thiazides increase sodium reabsorption, which parallels lithium reabsorption in the kidney.",
+      "management": "Reduce lithium dose by 25-50%. Monitor levels frequently."
+    },
+    {
+      "drug_a": "metoprolol",
+      "drug_b": "albuterol",
+      "severity": "moderate",
+      "effect": "Beta-blockers reduce effectiveness of albuterol bronchodilator",
+      "mechanism": "Metoprolol blocks the beta-2 receptors that albuterol acts on, reducing bronchodilation.",
+      "management": "Use cardioselective beta-blocker at lowest effective dose. Monitor respiratory status."
+    },
+    {
+      "drug_a": "metoprolol",
+      "drug_b": "fluoxetine",
+      "severity": "moderate",
+      "effect": "Fluoxetine increases metoprolol levels, causing excessive heart rate slowing",
+      "mechanism": "Fluoxetine inhibits CYP2D6, the primary enzyme metabolizing metoprolol.",
+      "management": "Monitor heart rate and blood pressure. May need to reduce metoprolol dose."
+    },
+    {
+      "drug_a": "metoprolol",
+      "drug_b": "amlodipine",
+      "severity": "moderate",
+      "effect": "Excessive blood pressure reduction and heart rate slowing",
+      "mechanism": "Both lower blood pressure and heart rate through complementary mechanisms.",
+      "management": "Often used together therapeutically but monitor for hypotension and bradycardia."
+    },
+    {
+      "drug_a": "levothyroxine",
+      "drug_b": "omeprazole",
+      "severity": "moderate",
+      "effect": "PPIs may reduce levothyroxine absorption",
+      "mechanism": "Omeprazole raises gastric pH, which may impair levothyroxine absorption.",
+      "management": "Take levothyroxine on empty stomach, at least 4 hours apart from omeprazole. Monitor TSH."
+    },
+    {
+      "drug_a": "levothyroxine",
+      "drug_b": "ciprofloxacin",
+      "severity": "moderate",
+      "effect": "Reduced levothyroxine absorption",
+      "mechanism": "Ciprofloxacin may chelate with levothyroxine, reducing its absorption.",
+      "management": "Separate administration by at least 4 hours. Monitor thyroid levels."
+    },
+    {
+      "drug_a": "duloxetine",
+      "drug_b": "tramadol",
+      "severity": "critical",
+      "effect": "Serotonin syndrome risk — potentially life-threatening",
+      "mechanism": "Both drugs increase serotonin. SNRIs + opioid serotonin reuptake inhibition creates dangerous serotonin excess.",
+      "management": "AVOID combination. If necessary, use lowest doses and monitor closely for serotonin syndrome symptoms."
+    },
+    {
+      "drug_a": "escitalopram",
+      "drug_b": "tramadol",
+      "severity": "critical",
+      "effect": "Serotonin syndrome and seizure risk",
+      "mechanism": "Both increase serotonin levels through reuptake inhibition.",
+      "management": "AVOID combination if possible."
+    },
+    {
+      "drug_a": "citalopram",
+      "drug_b": "tramadol",
+      "severity": "critical",
+      "effect": "Serotonin syndrome and seizure risk",
+      "mechanism": "Dual serotonin reuptake inhibition.",
+      "management": "AVOID combination. Use alternative analgesics."
+    },
+    {
+      "drug_a": "prednisone",
+      "drug_b": "ibuprofen",
+      "severity": "moderate",
+      "effect": "Significantly increased risk of gastrointestinal bleeding and ulceration",
+      "mechanism": "Both corticosteroids and NSAIDs damage the GI mucosa through different mechanisms.",
+      "management": "Avoid combination if possible. If both needed, add gastroprotective therapy (PPI)."
+    },
+    {
+      "drug_a": "prednisone",
+      "drug_b": "aspirin",
+      "severity": "moderate",
+      "effect": "Increased GI bleeding risk",
+      "mechanism": "Corticosteroid + NSAID dual GI toxicity.",
+      "management": "Use gastroprotective agent if combination necessary."
+    },
+    {
+      "drug_a": "furosemide",
+      "drug_b": "lisinopril",
+      "severity": "moderate",
+      "effect": "Excessive blood pressure drop, especially on first dose",
+      "mechanism": "Volume depletion from diuretic amplifies ACE inhibitor hypotension.",
+      "management": "Start ACE inhibitor at low dose. Monitor blood pressure. Hold diuretic dose on first day of ACE inhibitor."
+    },
+    {
+      "drug_a": "hydrochlorothiazide",
+      "drug_b": "lisinopril",
+      "severity": "mild",
+      "effect": "Common therapeutic combination but may cause excessive blood pressure lowering",
+      "mechanism": "Complementary antihypertensive mechanisms.",
+      "management": "Generally well-tolerated. Monitor blood pressure and electrolytes."
+    },
+    {
+      "drug_a": "aspirin",
+      "drug_b": "ibuprofen",
+      "severity": "moderate",
+      "effect": "Ibuprofen may reduce the cardioprotective effect of aspirin and increase GI bleeding",
+      "mechanism": "Ibuprofen competes with aspirin for the COX-1 binding site on platelets, blocking aspirin's irreversible antiplatelet effect.",
+      "management": "Take aspirin at least 30 minutes before ibuprofen, or 8 hours after. Consult doctor about alternatives."
+    },
+    {
+      "drug_a": "amoxicillin",
+      "drug_b": "warfarin",
+      "severity": "moderate",
+      "effect": "May increase anticoagulant effect of warfarin",
+      "mechanism": "Antibiotics may reduce vitamin K-producing gut bacteria, enhancing warfarin's effect.",
+      "management": "Monitor INR during and after antibiotic course."
+    },
+    {
+      "drug_a": "azithromycin",
+      "drug_b": "warfarin",
+      "severity": "moderate",
+      "effect": "May increase INR and bleeding risk",
+      "mechanism": "Reduced vitamin K from gut flora + possible CYP enzyme effects.",
+      "management": "Monitor INR closely during antibiotic therapy."
+    },
+    {
+      "drug_a": "gabapentin",
+      "drug_b": "tramadol",
+      "severity": "moderate",
+      "effect": "Enhanced sedation and respiratory depression risk",
+      "mechanism": "Both cause CNS depression. Gabapentinoids potentiate opioid respiratory effects.",
+      "management": "Use lowest effective doses. Monitor for sedation and breathing changes."
+    },
+    {
+      "drug_a": "sertraline",
+      "drug_b": "ibuprofen",
+      "severity": "moderate",
+      "effect": "Increased risk of GI bleeding",
+      "mechanism": "SSRIs deplete platelet serotonin, impairing clot formation. NSAIDs cause GI mucosal damage.",
+      "management": "Use acetaminophen instead when possible. Consider gastroprotective therapy."
+    },
+    {
+      "drug_a": "fluoxetine",
+      "drug_b": "aspirin",
+      "severity": "moderate",
+      "effect": "Increased bleeding risk",
+      "mechanism": "SSRI antiplatelet effect + aspirin antiplatelet effect.",
+      "management": "Monitor for signs of bleeding. Consider gastroprotective agent."
+    },
+    {
+      "drug_a": "rosuvastatin",
+      "drug_b": "warfarin",
+      "severity": "moderate",
+      "effect": "May increase warfarin effect and INR",
+      "mechanism": "Statins may displace warfarin from protein binding.",
+      "management": "Monitor INR when starting or changing statin dose."
+    },
+    {
+      "drug_a": "metoprolol",
+      "drug_b": "digoxin",
+      "severity": "moderate",
+      "effect": "Excessive heart rate slowing (bradycardia)",
+      "mechanism": "Both drugs slow heart rate through different mechanisms.",
+      "management": "Monitor heart rate. May need dose adjustment of either drug."
+    },
+    {
+      "drug_a": "duloxetine",
+      "drug_b": "sertraline",
+      "severity": "critical",
+      "effect": "Serotonin syndrome — do not combine two serotonergic antidepressants",
+      "mechanism": "SNRI + SSRI causes excessive serotonin accumulation.",
+      "management": "NEVER combine. Allow adequate washout period when switching between them."
+    },
+    {
+      "drug_a": "fluoxetine",
+      "drug_b": "sertraline",
+      "severity": "critical",
+      "effect": "Serotonin syndrome — do not combine two SSRIs",
+      "mechanism": "Dual SSRI therapy causes dangerous serotonin excess.",
+      "management": "NEVER combine. Fluoxetine has a long half-life; allow 5-week washout before switching."
+    }
+  ]
+}

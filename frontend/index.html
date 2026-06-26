@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediGuard — AI-Powered Medication Safety & Management Agent. Check drug interactions, manage schedules, and keep your medications safe.">
+  <meta name="theme-color" content="#0A1628">
+  <title>MediGuard — AI Medication Safety Agent</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/animations.css">
+
+  <!-- Favicon (pill emoji as SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ============================================================
+         Sidebar Navigation
+         ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon">🛡️</div>
+          <div class="logo-text">
+            <span class="logo-name">MediGuard</span>
+            <span class="logo-subtitle">AI Safety Agent</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-view="chat">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">Chat</span>
+        </div>
+        <div class="nav-item" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </div>
+        <div class="nav-item" data-view="schedule">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">Schedule</span>
+        </div>
+        <div class="nav-item" data-view="interactions">
+          <span class="nav-icon">⚠️</span>
+          <span class="nav-label">Interactions</span>
+          <span class="nav-badge hidden" id="nav-interaction-badge">0</span>
+        </div>
+        <div class="nav-item" data-view="scanner">
+          <span class="nav-icon">📷</span>
+          <span class="nav-label">Scan Rx</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="disclaimer-badge">
+          <span class="disclaimer-icon">⚕️</span>
+          <span>For educational purposes only. Always consult your healthcare provider.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         Main Content Area
+         ============================================================ -->
+    <main class="main-content">
+
+      <!-- ======== CHAT VIEW ======== -->
+      <div class="page-view" id="view-chat">
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <!-- Welcome hero -->
+            <div class="welcome-hero" id="welcome-hero">
+              <div class="welcome-emoji">🛡️</div>
+              <h1 class="welcome-title gradient-text-animated">Hello, I'm MediGuard</h1>
+              <p class="welcome-subtitle">
+                Your AI medication safety assistant. I can check drug interactions, 
+                manage your medication schedule, and parse prescriptions.
+              </p>
+              <div class="chat-quick-actions">
+                <button class="quick-action" onclick="sendQuickAction('What medications am I taking?')">📋 My Medications</button>
+                <button class="quick-action" onclick="sendQuickAction('Show my schedule for today')">📅 Today\'s Schedule</button>
+                <button class="quick-action" onclick="sendQuickAction('Check my drug interactions')">⚠️ Check Interactions</button>
+                <button class="quick-action" onclick="sendQuickAction('I take warfarin and was just prescribed aspirin. Is this safe?')">💊 Check Two Drugs</button>
+                <button class="quick-action" onclick="sendQuickAction('Add metformin 500mg twice daily with meals')">➕ Add Medication</button>
+                <button class="quick-action" onclick="sendQuickAction('Tell me about lisinopril')">ℹ️ Drug Info</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <textarea 
+                class="chat-input" 
+                id="chat-input" 
+                placeholder="Ask MediGuard about your medications..." 
+                rows="1"
+              ></textarea>
+              <button class="chat-send-btn" onclick="sendMessage()" title="Send message">
+                ➤
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======== DASHBOARD VIEW ======== -->
+      <div class="page-view hidden" id="view-dashboard">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Dashboard</h1>
+              <p class="page-subtitle">Your medication overview at a glance</p>
+            </div>
+            <button class="btn btn-primary" onclick="showAddMedModal()">➕ Add Medication</button>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid stagger-enter" style="margin-bottom: var(--space-xl);">
+            <div class="stat-card" style="--stat-accent: var(--accent-blue);">
+              <div class="stat-icon">💊</div>
+              <div class="stat-value" id="stat-medications">0</div>
+              <div class="stat-label">Active Medications</div>
+            </div>
+            <div class="stat-card" style="--stat-accent: var(--accent-cyan);">
+              <div class="stat-icon">📅</div>
+              <div class="stat-value" id="stat-today-doses">0</div>
+              <div class="stat-label">Today's Doses</div>
+            </div>
+            <div class="stat-card" style="--stat-accent: var(--color-safe);">
+              <div class="stat-icon">✅</div>
+              <div class="stat-value" id="stat-taken">0</div>
+              <div class="stat-label">Doses Taken</div>
+            </div>
+            <div class="stat-card" style="--stat-accent: var(--color-danger);">
+              <div class="stat-icon">⚠️</div>
+              <div class="stat-value" id="stat-alerts">0</div>
+              <div class="stat-label">Interaction Alerts</div>
+            </div>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="dashboard-grid">
+            <!-- Medications -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title"><span class="card-title-icon">💊</span> My Medications</h3>
+              </div>
+              <div class="med-list" id="med-list"></div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title"><span class="card-title-icon">📅</span> Today's Schedule</h3>
+                <span class="text-sm text-muted" id="schedule-completion"></span>
+              </div>
+              <div class="schedule-timeline" id="schedule-preview"></div>
+            </div>
+
+            <!-- Adherence -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title"><span class="card-title-icon">📈</span> 7-Day Adherence</h3>
+              </div>
+              <div class="adherence-ring-container">
+                <div class="adherence-ring">
+                  <canvas id="adherence-canvas"></canvas>
+                  <div class="adherence-ring-value">
+                    <div class="adherence-percentage" id="adherence-value">0%</div>
+                    <div class="adherence-label">Adherence</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interaction Alerts -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title"><span class="card-title-icon">⚠️</span> Interaction Alerts</h3>
+              </div>
+              <div id="interaction-alerts"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======== SCHEDULE VIEW ======== -->
+      <div class="page-view hidden" id="view-schedule">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Medication Schedule</h1>
+              <p class="page-subtitle">Your daily medication timeline</p>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="schedule-timeline" id="schedule-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======== INTERACTIONS VIEW ======== -->
+      <div class="page-view hidden" id="view-interactions">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Drug Interactions</h1>
+              <p class="page-subtitle">Check for dangerous medication combinations</p>
+            </div>
+          </div>
+
+          <!-- Quick Checker -->
+          <div class="glass-card" style="margin-bottom: var(--space-xl);">
+            <h3 class="card-title mb-lg"><span>🔍</span> Quick Interaction Check</h3>
+            <div class="flex gap-md items-center" style="flex-wrap: wrap;">
+              <div class="input-group" style="flex: 1; min-width: 200px;">
+                <label class="input-label">Drug A</label>
+                <input class="input-field" id="check-drug-a" placeholder="e.g., Warfarin" type="text">
+              </div>
+              <span class="text-muted font-bold" style="margin-top: 20px;">✕</span>
+              <div class="input-group" style="flex: 1; min-width: 200px;">
+                <label class="input-label">Drug B</label>
+                <input class="input-field" id="check-drug-b" placeholder="e.g., Aspirin" type="text">
+              </div>
+              <button class="btn btn-primary btn-lg" id="check-btn" onclick="checkTwoDrugs()" style="margin-top: 20px;">
+                🔍 Check Interaction
+              </button>
+            </div>
+            <div id="check-result" class="mt-lg"></div>
+          </div>
+
+          <!-- Full Results -->
+          <div id="interactions-results"></div>
+        </div>
+      </div>
+
+      <!-- ======== SCANNER VIEW ======== -->
+      <div class="page-view hidden" id="view-scanner">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Prescription Scanner</h1>
+              <p class="page-subtitle">Upload a prescription image for AI-powered analysis</p>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="upload-zone" id="upload-zone">
+              <div class="upload-icon">📷</div>
+              <div class="upload-text">Drop your prescription image here</div>
+              <div class="upload-hint">or click to browse · Supports JPEG, PNG, WebP · Max 10MB</div>
+              <input type="file" id="file-input" accept="image/*" class="hidden">
+              <div class="upload-preview hidden" id="upload-preview"></div>
+            </div>
+          </div>
+
+          <div class="hidden mt-lg" id="scan-results"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============================================================
+       Add Medication Modal
+       ============================================================ -->
+  <div class="modal-overlay hidden" id="add-med-modal" onclick="if(event.target===this)hideAddMedModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">➕ Add Medication</h2>
+        <button class="modal-close" onclick="hideAddMedModal()">&times;</button>
+      </div>
+      <form id="add-med-form">
+        <div class="med-form">
+          <div class="input-group">
+            <label class="input-label">Drug Name *</label>
+            <input class="input-field" name="drug_name" placeholder="e.g., Metformin" required>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Dosage *</label>
+            <input class="input-field" name="dosage" placeholder="e.g., 500mg" required>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Frequency</label>
+            <select class="input-field" name="frequency">
+              <option value="once daily">Once Daily</option>
+              <option value="twice daily">Twice Daily</option>
+              <option value="three times daily">Three Times Daily</option>
+              <option value="every 8 hours">Every 8 Hours</option>
+              <option value="every 12 hours">Every 12 Hours</option>
+              <option value="as needed">As Needed</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Time Slots (comma-separated)</label>
+            <input class="input-field" name="time_slots" placeholder="e.g., 08:00, 20:00" value="09:00">
+          </div>
+          <div class="input-group full-width">
+            <label class="input-label">Instructions</label>
+            <input class="input-field" name="instructions" placeholder="e.g., Take with food">
+          </div>
+          <div class="full-width flex gap-md" style="justify-content: flex-end; margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" onclick="hideAddMedModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">💊 Add Medication</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+/* ============================================================
+   MediGuard — Dashboard-specific styles
+   ============================================================ */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--space-lg);
+}
+
+.dashboard-grid .full-span {
+  grid-column: 1 / -1;
+}
+
+/* Card headers */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.card-title-icon {
+  font-size: 1.2rem;
+}
+
+/* Medication list in dashboard */
+.med-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.med-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.med-list-item:hover {
+  border-color: var(--border-default);
+  transform: translateX(4px);
+}
+
+.med-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-blue-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.med-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.med-name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.med-detail {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.med-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+/* Next dose countdown */
+.next-dose-card {
+  background: linear-gradient(135deg, var(--accent-blue-dim), rgba(139, 92, 246, 0.08));
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.next-dose-time {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.next-dose-drug {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-top: var(--space-sm);
+}
+
+.next-dose-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  margin-top: var(--space-xs);
+}
+
+/* Interaction summary in dashboard */
+.interaction-summary {
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.interaction-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.interaction-count-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.interaction-count-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* Drug search */
+.drug-search-container {
+  position: relative;
+}
+
+.drug-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 50;
+  box-shadow: var(--shadow-lg);
+}
+
+.drug-search-item {
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  font-size: var(--font-size-sm);
+}
+
+.drug-search-item:hover {
+  background: var(--bg-card);
+}
+
+.drug-search-item .drug-generic {
+  font-weight: var(--font-weight-semibold);
+}
+
+.drug-search-item .drug-brand {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* Interaction checker page */
+.checker-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: var(--space-xl);
+  min-height: 500px;
+}
+
+.checker-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.checker-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .checker-layout {
+    grid-template-columns: 1fr;
+  }
+}
